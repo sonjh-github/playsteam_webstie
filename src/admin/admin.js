@@ -109,7 +109,8 @@ $('back').addEventListener('click',()=>{if(mayLeave()){dirty=false;show(token?'l
 $('logout').addEventListener('click',async()=>{if(!mayLeave())return;try{await api('/api/login/logout',{method:'POST',body:'{}'});}catch(error){message('save-status',error.message,true);return;}dirty=false;token=null;sessionStorage.removeItem(tokenKey);articles=[];savedImages.clear();uploads.clear();$('article-list').replaceChildren();$('article-form').reset();$('preview').srcdoc='';show('login');});
 window.addEventListener('beforeunload',event=>{if(dirty || busy){event.preventDefault();event.returnValue='';}});
 for(const id of ['desktop','mobile'])$(id).addEventListener('click',()=>{$('preview').classList.toggle('mobile',id==='mobile');$('desktop').setAttribute('aria-pressed',String(id==='desktop'));$('mobile').setAttribute('aria-pressed',String(id==='mobile'));});
-loadArticles().then(()=>{token=true;show('list');}).catch(()=>{token=false;show('login');});
-
-$('login-button').disabled=false;
-$('login-button').textContent='로그인 →';
+// Finish restoring the cookie session before accepting a new login.
+loadArticles().then(()=>{token=true;show('list');}).catch(()=>{token=false;show('login');}).finally(()=>{
+  $('login-button').disabled=false;
+  $('login-button').textContent='로그인 →';
+});
