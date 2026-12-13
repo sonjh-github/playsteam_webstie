@@ -1,5 +1,5 @@
 export const escapeHTML = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-export const fields = ['title','summary','category','region','date','when','corner','issue','card'];
+export const fields = ['title','summary','category','region','date','when','issue','card'];
 export function articlePreview(data, rootURL, imageURL) {
   const e = escapeHTML, b = data.block, type = b.type;
   const photo = (p, ratio='') => !p ? '' : `<img class="ph ${p.focus === 'whole' ? 'whole' : ratio}" src="${e(imageURL(p.src))}" alt="${e(p.alt || data.title)}" style="object-position:center ${e(p.focus === 'whole' ? 'center' : p.focus)}">`;

@@ -28,6 +28,11 @@ eleventyExcludeFromCollections: true
 <form id="article-form" class="article-form">
 <div class="section-title"><span>01</span><h2>이야기 쓰기</h2></div>
 <label>제목 <span class="required">필수</span><input id="title" maxlength="200" placeholder="어떤 배움이 있었나요?" required></label>
+<label>분류 <span class="required">필수</span><select id="category" aria-describedby="category-hint" required>
+<option value="" disabled>분류를 선택해 주세요</option>
+<optgroup label="플레이스팀이 한 일"><option>기관 교육</option><option>교사 연수</option><option>행사 운영</option><option>교육청</option><option>진로</option><option>교육 기술</option><option>회사 소개</option></optgroup>
+<optgroup label="교육 현장 · 울산 로봇코딩 아카데미"><option>교육 소식</option><option>수업</option><option>대회</option><option>학원 소식</option><option>합격 소식</option><option>Editor's Pick</option></optgroup>
+</select></label><p class="hint" id="category-hint">분류 목록의 묶음 이름이 홈페이지에 표시되는 위치입니다.</p>
 <label>한 줄 소개<textarea id="summary" rows="2" maxlength="2000" placeholder="목록에서 보여 줄 짧은 소개를 적어 주세요."></textarea></label>
 <label>본문<textarea id="body" rows="14" maxlength="50000" placeholder="글을 편하게 써 주세요. 빈 줄을 넣으면 문단이 나뉩니다."></textarea></label>
 <div class="section-title"><span>02</span><h2>사진과 글 모양</h2></div>
@@ -35,8 +40,8 @@ eleventyExcludeFromCollections: true
 <div id="quote-fields" hidden><label>인용문<textarea id="quote" rows="3" maxlength="4000"></textarea></label><label>말한 사람<input id="quote_by" maxlength="200"></label></div>
 <div id="stats-fields" hidden><p class="field-label">숫자와 설명</p><div class="stats-inputs"><input id="stat-value-0" aria-label="첫 번째 숫자" placeholder="120명" maxlength="100"><input id="stat-label-0" aria-label="첫 번째 숫자 설명" placeholder="함께한 학생" maxlength="200"><input id="stat-value-1" aria-label="두 번째 숫자" maxlength="100"><input id="stat-label-1" aria-label="두 번째 숫자 설명" maxlength="200"><input id="stat-value-2" aria-label="세 번째 숫자" maxlength="100"><input id="stat-label-2" aria-label="세 번째 숫자 설명" maxlength="200"></div></div>
 <div class="photo-heading"><span class="field-label">사진</span><label class="upload-label" for="photos">+ 사진 추가</label><input id="photos" type="file" accept="image/jpeg,image/png,image/webp" multiple class="visually-hidden"></div><p class="hint" id="photo-hint">최대 3장. 첫 번째 사진이 목록에 표시됩니다.</p><div id="photo-list"></div><p id="photo-status" role="status"></p>
-<details><summary>분류와 표시 설정</summary><div class="field-pair"><label>분류<input id="category" list="categories" maxlength="200" required></label><label>지역<input id="region" list="regions" maxlength="200"></label><label>날짜<input id="date" type="date" required></label><label>표시할 일시<input id="when" placeholder="예: 2026년 겨울방학" maxlength="200"></label><label>소식지 호<input id="issue" placeholder="예: 2026.12" maxlength="200"></label><label>코너<input id="corner" list="corners" maxlength="200"></label></div><label>목록 사진 비율<select id="card"><option value="">기존 홈페이지처럼 자동 배치</option><option value="tall">세로 4:5</option><option value="portrait">세로 3:4</option><option value="square">정사각형</option><option value="wide">가로 4:3</option><option value="panorama">넓은 가로</option></select></label></details>
-<datalist id="categories"></datalist><datalist id="regions"></datalist><datalist id="corners"></datalist>
+<details><summary>표시 설정</summary><div class="field-pair"><label>지역<input id="region" list="regions" maxlength="200"></label><label>날짜<input id="date" type="date" required></label><label>표시할 일시<input id="when" placeholder="예: 2026년 겨울방학" maxlength="200"></label><label>소식지 호<input id="issue" placeholder="예: 2026.12" maxlength="200"></label></div><label>목록 사진 비율<select id="card"><option value="">기존 홈페이지처럼 자동 배치</option><option value="tall">세로 4:5</option><option value="portrait">세로 3:4</option><option value="square">정사각형</option><option value="wide">가로 4:3</option><option value="panorama">넓은 가로</option></select></label></details>
+<datalist id="regions"></datalist>
 </form>
 <aside class="preview-panel" aria-label="글 미리보기"><div class="preview-heading"><div><p class="eyebrow">PREVIEW</p><h2>홈페이지에서는 이렇게</h2></div><div class="preview-controls"><button id="desktop" aria-pressed="true">넓게</button><button id="mobile" aria-pressed="false">모바일</button></div></div><p class="hint">입력한 내용이 기존 글 디자인으로 보입니다.</p><iframe id="preview" title="글 미리보기" sandbox="allow-same-origin"></iframe></aside>
 </div>

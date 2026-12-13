@@ -35,7 +35,7 @@ $('login-form').addEventListener('submit', async event => {
 async function loadArticles() {
   const result = await api('/api/homepage/articles'); articles=result.articles;
   $('greeting').textContent=`${result.name || '선생님'}, 오늘의 이야기를 남겨 주세요.`;
-  for (const [id,key] of [['categories','category'],['regions','region'],['corners','corner']]) $(id).innerHTML=[...new Set(articles.map(a=>a.frontmatter[key]).filter(Boolean))].map(v=>`<option value="${e(v)}"></option>`).join('');
+  $('regions').innerHTML=[...new Set(articles.map(a=>a.frontmatter.region).filter(Boolean))].map(v=>`<option value="${e(v)}"></option>`).join('');
   renderList();
 }
 function renderList() {
@@ -49,10 +49,14 @@ $('search').addEventListener('input',renderList);
 $('refresh').addEventListener('click',async()=>{ $('refresh').disabled=true; try {await loadArticles();message('list-status','목록을 새로 불러왔습니다.');} catch(error){message('list-status',error.message,true);} finally{$('refresh').disabled=false;} });
 $('new-article').addEventListener('click',()=>openArticle(null));
 function openArticle(article) {
-  current=article ? structuredClone(article) : {slug:'story-'+crypto.randomUUID(),version:null,frontmatter:{}};
+  current=article ? structuredClone(article) : {slug:'story-'+crypto.randomUUID(),version:null,frontmatter:{corner:"What's New"}};
   const d=current.frontmatter,b=d.block || {}, today=new Date().toLocaleDateString('en-CA');
   $('article-form').reset();
-  for(const key of fields) $(key).value = d[key] || (key==='date' ? today : key==='category' ? '교육 소식' : key==='corner' ? "What's New" : '');
+  $('category').querySelector('[data-existing-category]')?.remove();
+  if(d.category && ![...$('category').options].some(option=>option.value===d.category)) {
+    const option=new Option(d.category,d.category);option.dataset.existingCategory='';$('category').add(option);
+  }
+  for(const key of fields) $(key).value = d[key] || (key==='date' ? today : '');
   $('date').value=$('date').value.slice(0,10);
   $('type').value=b.type || 'big'; $('body').value=b.body || ''; $('quote').value=b.quote || ''; $('quote_by').value=b.quote_by || '';
   for(let i=0;i<3;i++){ $('stat-value-'+i).value=b.stats?.[i]?.value || ''; $('stat-label-'+i).value=b.stats?.[i]?.label || ''; }
@@ -61,7 +65,7 @@ function openArticle(article) {
   renderPhotos();updatePreview();show('editor');$('title').focus();
 }
 function collect() {
-  return {...Object.fromEntries(fields.map(key=>[key,$(key).value])),block:{type:$('type').value,body:$('body').value,quote:$('quote').value,quote_by:$('quote_by').value,photos:photos.map(({src,alt,focus})=>({src,alt:alt || '',focus})),stats:[0,1,2].map(i=>({value:$('stat-value-'+i).value,label:$('stat-label-'+i).value})).filter(s=>s.value || s.label)}};
+  return {...Object.fromEntries(fields.map(key=>[key,$(key).value])),corner:current.frontmatter.corner ?? '',block:{type:$('type').value,body:$('body').value,quote:$('quote').value,quote_by:$('quote_by').value,photos:photos.map(({src,alt,focus})=>({src,alt:alt || '',focus})),stats:[0,1,2].map(i=>({value:$('stat-value-'+i).value,label:$('stat-label-'+i).value})).filter(s=>s.value || s.label)}};
 }
 function changed() { dirty=true;message('save-status','아직 저장하지 않은 변경이 있습니다.');clearTimeout(previewTimer);previewTimer=setTimeout(updatePreview,180); }
 function updatePreview() {
