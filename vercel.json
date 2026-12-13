@@ -1,6 +1,17 @@
 {
   "routes": [
     {
+      "src": "/admin(?:/.*)?",
+      "headers": {
+        "Cache-Control": "no-store",
+        "Referrer-Policy": "no-referrer",
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Security-Policy": "frame-ancestors 'none'; form-action 'none'; base-uri 'none'"
+      },
+      "continue": true
+    },
+    {
       "src": "/",
       "dest": "/api/page?path=/"
     },

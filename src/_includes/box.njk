@@ -3,7 +3,7 @@
 {%- if bx.link != 'subscribe' or site.newsletter_url -%}
 <a class="box {{ bx.color }}" href="{{ href }}"{% if bx.link == 'subscribe' %} target="_blank" rel="noopener"{% endif %} data-h="1.2">
   <span class="bk">{{ bx.label }}</span>
-  <h3>{{ bx.title | replace("\n", "<br>") | safe }}</h3>
+  <h3>{{ bx.title | escape | replace("\n", "<br>") | safe }}</h3>
   <ul>{% for l in bx.lines %}<li>{{ l }}</li>{% endfor %}</ul>
   <span class="go">{{ bx.link_text }} →</span>
 </a>

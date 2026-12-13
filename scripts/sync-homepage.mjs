@@ -5,7 +5,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 export const settingNames = ['audiences', 'boxes', 'home', 'programs', 'site', 'trends'];
-const reserved = ['layout', 'permalink', 'pagination', 'eleventyComputed', 'templateEngineOverride'];
+const reserved = ['layout', 'permalink', 'pagination', 'eleventyComputed', 'templateEngineOverride', '__proto__', 'constructor', 'prototype', 'tags'];
 
 export function snapshotFiles(snapshot) {
   if (snapshot?.version !== 1 || !snapshot.settings || !Array.isArray(snapshot.articles) || !Array.isArray(snapshot.media)) {

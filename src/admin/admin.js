@@ -4,14 +4,15 @@ const API = 'https://api.playsteam.org';
 const rootURL = new URL('../',import.meta.url);
 const $ = id => document.getElementById(id);
 const tokenKey = 'homepage_teacher_token';
-let token = sessionStorage.getItem(tokenKey), articles = [], current = null, photos = [], uploads = new Map(), savedImages = new Map();
+sessionStorage.removeItem(tokenKey);
+let token = false, articles = [], current = null, photos = [], uploads = new Map(), savedImages = new Map();
 let dirty = false, busy = false, previewTimer;
 const message = (id, text, error=false) => { $(id).textContent=text; $(id).classList.toggle('error',error); };
 const show = view => { for (const id of ['login','list','editor']) $(id+'-view').hidden=id!==view; $('logout').hidden=!token; window.scrollTo(0,0); };
 const imageURL = path => uploads.get(path)?.url || savedImages.get(path) || new URL(path.replace(/^\//,''),rootURL).href;
 async function api(path, options={}) {
   let response;
-  try { response = await fetch(API+path,{...options, headers:{'Content-Type':'application/json',...(token ? {Authorization:'Bearer '+token} : {}),...options.headers},signal:AbortSignal.timeout(45000)}); }
+  try { response = await fetch(API+path,{...options, credentials:'include', headers:{'Content-Type':'application/json',...options.headers},signal:AbortSignal.timeout(45000)}); }
   catch { throw new Error('서버에 연결하지 못했습니다. 연결 상태를 확인하고 다시 시도해 주세요.'); }
   const data = await response.json().catch(()=>({}));
   if (!response.ok) {
@@ -26,10 +27,10 @@ $('login-form').addEventListener('submit', async event => {
     const form = new FormData(event.currentTarget);
     const result = await api('/api/login/editor',{method:'POST',body:JSON.stringify({email:form.get('email'),password:form.get('password')})});
     if (!result.token) throw new Error('이메일과 비밀번호를 확인해 주세요.');
-    token=result.token; sessionStorage.setItem(tokenKey,token); $('login-form').elements.password.value='';
+    token=true; $('login-form').elements.password.value='';
     await loadArticles(); message('login-status',''); show('list');
   } catch(error) { token=null; sessionStorage.removeItem(tokenKey); message('login-status',error.message,true); }
-  finally { $('login-button').disabled=false; }
+  finally { $('login-form').elements.password.value=''; $('login-button').disabled=false; }
 });
 async function loadArticles() {
   const result = await api('/api/homepage/articles'); articles=result.articles;
@@ -105,10 +106,10 @@ $('article-form').addEventListener('submit',async event=>{
 });
 const mayLeave=()=>!busy && (!dirty || confirm('저장하지 않은 내용이 있습니다. 화면을 나갈까요?'));
 $('back').addEventListener('click',()=>{if(mayLeave()){dirty=false;show(token?'list':'login');}});
-$('logout').addEventListener('click',()=>{if(!mayLeave())return;dirty=false;token=null;sessionStorage.removeItem(tokenKey);articles=[];savedImages.clear();uploads.clear();$('article-list').replaceChildren();$('article-form').reset();$('preview').srcdoc='';show('login');});
+$('logout').addEventListener('click',async()=>{if(!mayLeave())return;try{await api('/api/login/logout',{method:'POST',body:'{}'});}catch(error){message('save-status',error.message,true);return;}dirty=false;token=null;sessionStorage.removeItem(tokenKey);articles=[];savedImages.clear();uploads.clear();$('article-list').replaceChildren();$('article-form').reset();$('preview').srcdoc='';show('login');});
 window.addEventListener('beforeunload',event=>{if(dirty || busy){event.preventDefault();event.returnValue='';}});
 for(const id of ['desktop','mobile'])$(id).addEventListener('click',()=>{$('preview').classList.toggle('mobile',id==='mobile');$('desktop').setAttribute('aria-pressed',String(id==='desktop'));$('mobile').setAttribute('aria-pressed',String(id==='mobile'));});
-if(token){message('login-status','글 목록을 불러오고 있습니다.');loadArticles().then(()=>show('list')).catch(error=>{token=null;sessionStorage.removeItem(tokenKey);show('login');message('login-status',error.message,true);});}
+loadArticles().then(()=>{token=true;show('list');}).catch(()=>{token=false;show('login');});
 
 $('login-button').disabled=false;
 $('login-button').textContent='로그인 →';

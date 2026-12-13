@@ -8,7 +8,7 @@ const template = matter(readFileSync(new URL('../src/admin/index.njk', import.me
 const html = nunjucks.renderString(template, {});
 
 test('admin entry loads the same JavaScript and styles with or without a trailing slash', () => {
-  const script = html.match(/<script[^>]+src="([^"]+)"/)[1];
+  const script = html.match(/<script[^>]+src="([^"]+admin\.js)"/)[1];
   const stylesheet = [...html.matchAll(/<link[^>]+href="([^"]+admin\.css)"/g)][0][1];
   for (const entry of ['https://www.playsteam.org/admin', 'https://www.playsteam.org/admin/']) {
     assert.equal(new URL(script, entry).pathname, '/admin/admin.js');

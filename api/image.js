@@ -6,6 +6,6 @@ export async function GET(request) {
   try {
     const image=await rpc('homepage_image',{p_path:path});
     if(!image)return new Response('Not found',{status:404});
-    return new Response(Buffer.from(image.base64,'base64'),{headers:{'Content-Type':mime[path.split('.').pop()],'Cache-Control':'public,max-age=3600','X-Content-Type-Options':'nosniff'}});
+    return new Response(Buffer.from(image.base64,'base64'),{headers:{'Content-Type':mime[path.split('.').pop()],'Cache-Control':'public,max-age=3600','X-Content-Type-Options':'nosniff','Content-Security-Policy':"sandbox; default-src 'none'",'Referrer-Policy':'no-referrer'}});
   }catch(error){console.error('Homepage image read failed');return new Response('Unavailable',{status:503});}
 }
