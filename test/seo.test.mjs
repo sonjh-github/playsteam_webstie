@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { renderPage } from '../server/render.js';
 import { GET as getPage } from '../api/page.js';
 import { GET as getSitemap } from '../api/sitemap.js';
+import build from '../src/_data/build.js';
 import { canonicalOrigin } from '../lib/seo.js';
 const data=()=>({settings:{site:{name:'플레이스팀',description:'AI 교육',contact:{email:'roota.edu@gmail.com',phone:'052-294-6664'}},home:{},programs:{items:[],steps:[]},trends:{items:[]},boxes:{items:[]}},articles:[
  {slug:'live',frontmatter:{title:'공개 글',published:true,date:'2026-12-13',issue:'2026 Vol.02',block:{body:'교육 사례'}}},
@@ -10,7 +11,7 @@ const data=()=>({settings:{site:{name:'플레이스팀',description:'AI 교육',
 ]});
 test('sitemap includes core pages, services, issues and only currently public articles',()=>{
  const snapshot=data(), xml=renderPage('/sitemap.xml',snapshot);
- for(const path of ['/about/','/programs/','/archive/','/programs/teacher-ai/','/programs/institution-ai/','/programs/robot-coding/','/playsteam/2026-vol-02/','/playsteam/live/'])assert.ok(xml.includes('https://www.playsteam.org'+path),path);
+ for(const path of ['/about/','/programs/','/archive/','/programs/teacher-ai/','/programs/institution-ai/','/programs/robot-coding/','/playsteam/2026-vol-02/','/playsteam/live/'])assert.ok(xml.includes(build.url+path),path);
  assert.ok(!xml.includes('/private/'));assert.ok(!xml.includes('<lastmod>'));
  snapshot.articles=snapshot.articles.filter(a=>a.slug!=='live');assert.ok(!renderPage('/sitemap.xml',snapshot).includes('/live/'));
  assert.equal(renderPage('/playsteam/private/',data()),null);
