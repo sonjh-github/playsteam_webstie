@@ -61,6 +61,7 @@ function openArticle(article) {
   $('type').value=b.type || 'big'; $('body').value=b.body || ''; $('quote').value=b.quote || ''; $('quote_by').value=b.quote_by || '';
   for(let i=0;i<3;i++){ $('stat-value-'+i).value=b.stats?.[i]?.value || ''; $('stat-label-'+i).value=b.stats?.[i]?.label || ''; }
   photos=structuredClone(b.photos || []).map(p=>({...p,focus:p.focus || 'center'}));uploads.clear();dirty=false;
+  $('save').textContent=article ? '수정 저장하기' : '등록하기';
   message('save-status',article ? '기존 글을 수정하고 있습니다.' : '새 이야기');message('photo-status','');
   renderPhotos();updatePreview();show('editor');$('title').focus();
 }
@@ -97,15 +98,15 @@ $('photos').addEventListener('change',async event=>{
   catch(error){message('photo-status',error.message || '사진을 읽지 못했습니다.',true);}
   finally{event.target.value='';setBusy(false);}
 });
-function setBusy(value){busy=value;for(const el of $('article-form').elements)el.disabled=value;$('save').disabled=value;$('back').disabled=value;$('logout').disabled=value;if(!value)renderPhotos();}
+function setBusy(value){busy=value;for(const el of $('article-form').elements)el.disabled=value;$('save').disabled=value;$('back').disabled=value;$('logout').disabled=value;if(!value){$('save').textContent=current.version===null ? '등록하기' : '수정 저장하기';renderPhotos();}}
 $('article-form').addEventListener('submit',async event=>{
-  event.preventDefault();if(busy)return;const patch=collect();setBusy(true);message('save-status','글과 사진을 저장하고 있습니다.');
+  event.preventDefault();if(busy)return;const isNew=current.version===null,patch=collect();setBusy(true);$('save').textContent=isNew ? '등록 중…' : '수정 저장 중…';message('save-status',isNew ? '새 글과 사진을 등록하고 있습니다.' : '글과 사진의 수정 내용을 저장하고 있습니다.');
   try {
     const media=photos.filter(p=>uploads.has(p.src)).map(p=>{const {url,...file}=uploads.get(p.src);return file;});
     const result=await api('/api/homepage/articles/'+encodeURIComponent(current.slug),{method:'PUT',body:JSON.stringify({patch,version:current.version,media})});
     current=result.article;dirty=false;for(const file of uploads.values())savedImages.set(file.path,file.url);uploads.clear();
     const index=articles.findIndex(a=>a.slug===current.slug);if(index<0)articles.unshift(current);else articles[index]=current;
-    message('save-status','저장했습니다. '+new Date().toLocaleTimeString('ko-KR',{hour:'2-digit',minute:'2-digit'}));renderList();
+    message('save-status',(isNew ? '새 글을 등록했습니다. ' : '수정 내용을 저장했습니다. ')+new Date().toLocaleTimeString('ko-KR',{hour:'2-digit',minute:'2-digit'}));renderList();
   }catch(error){message('save-status',error.message,true);}finally{setBusy(false);}
 });
 const mayLeave=()=>!busy && (!dirty || confirm('저장하지 않은 내용이 있습니다. 화면을 나갈까요?'));
