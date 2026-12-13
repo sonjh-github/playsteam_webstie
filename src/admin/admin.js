@@ -17,7 +17,7 @@ async function api(path, options={}) {
   const data = await response.json().catch(()=>({}));
   if (!response.ok) {
     if (response.status === 401) { token=null; sessionStorage.removeItem(tokenKey); $('logout').hidden=true; }
-    throw new Error(response.status === 401 ? '로그인이 만료되었습니다. 입력 내용을 복사해 두고 다시 로그인해 주세요.' : data.error || data.message || '요청을 처리하지 못했습니다. 다시 시도해 주세요.');
+    throw new Error(response.status === 401 && path !== '/api/login/editor' ? '로그인이 만료되었습니다. 입력 내용을 복사해 두고 다시 로그인해 주세요.' : data.error || data.message || '요청을 처리하지 못했습니다. 다시 시도해 주세요.');
   }
   return data;
 }
