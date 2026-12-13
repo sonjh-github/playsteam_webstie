@@ -31,7 +31,25 @@ npm run verify
 
 빌드는 원문 백업 컬럼 대신 현재 `data`와 `frontmatter`를 읽습니다. 기존 이관 테이블의 무결성 제약조건 때문에 JSON 데이터를 편집할 때는 `raw_content`와 `source_sha256`도 함께 일치시켜야 합니다. 기사 `frontmatter.published=false`는 다음 빌드부터 제외됩니다. 생성된 기사 메타데이터 컬럼(`title`, `published` 등)은 `frontmatter`에서 자동 계산됩니다.
 
-콘텐츠 변경은 다음 빌드·배포에 반영됩니다. 방문할 때마다 DB를 호출하는 방식은 아닙니다. Git 기반 CMS는 더 이상 데이터 원본이 아니므로 `/admin/`은 Supabase와 빌드 관리 링크를 안내합니다.
+### 선생님 글쓰기
+
+`/admin/`에서 기존 LMS 이메일과 비밀번호로 로그인합니다. LMS의 `authContent` 권한이 있는 선생님은 제목·소개·본문·사진을 편집하고 **저장하기**로 완료합니다. 공개/비공개 또는 별도 발행 단계는 없습니다. 기존 사진형·사진 세 장·인용문·숫자형 글과 목록 사진 비율을 지원합니다.
+
+글과 새 사진은 한 트랜잭션으로 저장됩니다. 이전 내용은 `homepage.article_revisions`에 기록하고, 동시에 수정한 경우 원본 해시를 비교해 덮어쓰기를 차단합니다. 기존 원본의 제외된 9개 글과 편집 화면에서 다루지 않는 메타데이터는 유지합니다.
+
+### 저장 내용의 홈페이지 반영
+
+Vercel에서는 `api/page.js`가 매 방문 시 공개 읽기 RPC `homepage_content`를 읽고 **기존 Nunjucks 템플릿과 공통 필터**로 페이지를 만듭니다. 글을 저장한 뒤 새로 방문하면 빌드 없이 변경된 내용을 볼 수 있습니다. 새 사진은 `api/image.js`로 읽습니다. 브라우저용 서비스 키나 배포 훅은 필요하지 않습니다.
+
+Eleventy 정적 빌드와 GitHub Pages는 기존처럼 빌드 당시의 스냅샷입니다. 즉시 반영은 Vercel의 함수/라우팅 설정이 적용된 환경에서 동작합니다. `npm start` 역시 정적 개발 서버입니다.
+
+### 백엔드 적용
+
+기존 `roota-be` 백엔드에 `src/homepage.ts`, `src/function/homepageContent.ts`와 `/api/homepage` 라우트를 추가했습니다. 기존 JWT 검증에 더해 요청마다 현재 EDITOR 계정의 `authContent`를 확인합니다. 프런트는 `https://api.playsteam.org/api/login/editor`와 `/api/homepage`를 사용합니다. 로그인 토큰은 탭의 sessionStorage에만 보관하며 비밀번호는 저장하지 않습니다.
+
+DB 정의는 `database/homepage-editor.sql`, `database/homepage-live-read.sql`입니다. `roota-content`에는 이미 적용했습니다. 관리자 RPC는 서버 역할만 실행할 수 있고 공개 읽기 권한에는 쓰기 권한을 추가하지 않았습니다. 홈페이지와 백엔드 코드가 모두 운영에 적용되어야 실제 계정으로 사용할 수 있습니다.
+
+검증: `npm test`, `npm run build`, `npm run verify`. 마지막 단계는 기존 정적 페이지와 실시간 렌더링의 본문 HTML 일치, 새 글의 빌드 없는 조회, 입력값 HTML 이스케이프도 확인합니다.
 
 ## GitHub Actions
 

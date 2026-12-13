@@ -1,7 +1,23 @@
 {
   "routes": [
     {
+      "src": "/",
+      "dest": "/api/page?path=/"
+    },
+    {
+      "src": "/(about|programs|archive|playsteam)/?",
+      "dest": "/api/page?path=/$1/"
+    },
+    {
+      "src": "/(about/philosophy|playsteam/[^/]+)/?",
+      "dest": "/api/page?path=/$1/"
+    },
+    {
       "handle": "filesystem"
+    },
+    {
+      "src": "/assets/(img|uploads)/(.*)",
+      "dest": "/api/image?path=/assets/$1/$2"
     },
     {
       "src": "/(.*)",
@@ -10,5 +26,10 @@
         "Location": "/"
       }
     }
-  ]
+  ],
+  "functions": {
+    "api/page.js": {
+      "includeFiles": "src/**/*.njk"
+    }
+  }
 }
