@@ -1,7 +1,7 @@
 ---
 layout: base.njk
 title: 회사 소개
-description: 23년 로봇코딩 교육 현장과 교육 스타트업 ROOTA가 만난 플레이스팀. 대전 본사, 울산 교육센터.
+description: 플레이스팀(PLAYSTEAM)은 학생 로봇코딩·AI 프로젝트 수업, 교사 AI·디지털 연수, 공공·복지기관 AI 워크숍을 기획하고 운영하는 교육 회사입니다. 교육 철학과 실제 활동 사례를 소개합니다.
 permalink: /about/
 ---
 {%- set about = collections.articles | aboutArticle -%}
@@ -16,6 +16,10 @@ permalink: /about/
   </div>
 </div></section>
 <section class="page about-page"><div class="wrap">
+  <div class="phil-b">
+    <h2>플레이스팀(PLAYSTEAM)의 AI·로봇 교육</h2>
+    <p><a href="/programs/robot-coding/">유아·학생 로봇코딩 교육</a>, <a href="/programs/teacher-ai/">교사 AI·디지털 연수</a>, <a href="/programs/institution-ai/">공공·복지기관 AI 워크숍</a>을 기획하고 운영합니다. 로봇·코딩·AI를 도구로 스스로 문제를 찾고 해결하는 힘을 기릅니다. 프로그램별 교육 대상과 운영 방식, 실제 교육 사례를 확인할 수 있습니다.</p>
+  </div>
   {% if about %}{%- set ph = about.data.block.body | phil -%}
   <div class="phil-b">
     <p class="phil-lead">{{ ph.lead }}</p>

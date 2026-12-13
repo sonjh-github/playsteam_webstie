@@ -1,4 +1,5 @@
-{%- set pageTitle = (title + " | " + site.name) if title else (site.name + " | 대전·울산 AI·로봇 교육, 교사 연수, 기관 교육") -%}
+{%- set brandName = site.name + " AI·로봇 교육" -%}
+{%- set pageTitle = (title + " | " + brandName) if title else (brandName + " | 학생 로봇코딩·교사 연수·기관 워크숍") -%}
 {%- set pageDesc = summary or description or site.description -%}
 {%- set pageImage = ogImage or "/assets/img/og.jpg" -%}
 {%- set latestIssue = collections.issues[0].issue if collections.issues and collections.issues.length else "" -%}
@@ -13,7 +14,7 @@
 {% if noindex %}<meta name="robots" content="noindex,follow">{% endif %}
 <link rel="canonical" href="{{ canonicalBase }}{{ page.url }}">
 <meta property="og:type" content="{{ 'article' if issue else 'website' }}">
-<meta property="og:site_name" content="{{ site.name }}">
+<meta property="og:site_name" content="{{ brandName }}">
 <meta property="og:title" content="{{ pageTitle }}">
 <meta property="og:description" content="{{ pageDesc }}">
 <meta property="og:url" content="{{ canonicalBase }}{{ page.url }}">
