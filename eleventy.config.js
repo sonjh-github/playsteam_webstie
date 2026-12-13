@@ -9,8 +9,8 @@ export default function (eleventyConfig) {
   // Supabase-generated articles are intentionally excluded from Git, not from builds.
   eleventyConfig.setUseGitIgnore(false);
   eleventyConfig.addPassthroughCopy("src/assets");
-  eleventyConfig.addPassthroughCopy("src/admin");
-  eleventyConfig.ignores.add("src/admin/**");
+  eleventyConfig.addPassthroughCopy("src/admin/*.js");
+  eleventyConfig.addPassthroughCopy("src/admin/*.css");
   eleventyConfig.addPassthroughCopy({ "src/static": "/" });
 
   registerSiteContent(eleventyConfig);

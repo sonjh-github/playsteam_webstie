@@ -2,8 +2,8 @@
 
 > 이전 Git 기반 운영 방식의 참고 문서입니다. 현재 Supabase 연동 및 배포 방법은 루트 README.md를 참고하세요.
 
-플레이스팀 회사 홈페이지(playsteam.co.kr) 파일입니다.
-기사는 관리자 화면(playsteam.co.kr/admin)에서 쓰고, 저장하면 몇 분 뒤 홈페이지에 자동으로 나타납니다.
+플레이스팀 회사 홈페이지(playsteam.org) 파일입니다.
+기사는 관리자 화면(playsteam.org/admin)에서 쓰고, 저장하면 몇 분 뒤 홈페이지에 자동으로 나타납니다.
 
 ---
 
@@ -49,7 +49,7 @@ Claude가 직접 올려 드릴 수도 있습니다. 직접 하실 때는:
 2. **Source**를 **GitHub Actions**로 바꿉니다.
 3. 저장소 위쪽 **Actions** 탭을 누르면 "사이트 공개" 작업이 돌아가는 게 보입니다. 초록색 체크가 뜨면 성공입니다. (2~3분)
 
-### 5단계. playsteam.co.kr 주소 연결
+### 5단계. playsteam.org 주소 연결
 
 **① 도메인을 산 곳(가비아, 후이즈 등)의 DNS 설정**에서 아래처럼 넣습니다.
 
@@ -63,7 +63,7 @@ Claude가 직접 올려 드릴 수도 있습니다. 직접 하실 때는:
 
 기존에 @ 나 www 로 들어 있던 다른 A·CNAME 기록이 있으면 지웁니다.
 
-**② 깃허브 Settings → Pages**의 **Custom domain**에 `playsteam.co.kr`을 적고 **Save**를 누릅니다.
+**② 깃허브 Settings → Pages**의 **Custom domain**에 `playsteam.org`을 적고 **Save**를 누릅니다.
 
 **③** 몇 분~몇 시간 뒤 확인 표시가 뜨면 **Enforce HTTPS**에 체크합니다.
 
@@ -85,7 +85,7 @@ Claude가 직접 올려 드릴 수도 있습니다. 직접 하실 때는:
 
 ### 7단계. 관리자 화면 들어가기
 
-1. `playsteam.co.kr/admin`에 들어갑니다. (주소 연결 전이라면 `깃허브아이디.github.io/playsteam_webstie/admin`)
+1. `playsteam.org/admin`에 들어갑니다. (주소 연결 전이라면 `깃허브아이디.github.io/playsteam_webstie/admin`)
 2. **토큰으로 로그인(Sign In with Token)**을 누르고 6단계에서 만든 토큰을 붙여 넣습니다.
 3. 왼쪽에 **PLAYSTEAM 기사**와 **사이트 관리**가 보이면 성공입니다.
 
@@ -119,7 +119,7 @@ Claude가 직접 올려 드릴 수도 있습니다. 직접 하실 때는:
 ### 소식지 한 호로 묶기
 
 1. 이번 호에 넣을 기사마다 **호수** 칸에 같은 글자(예: `2026 Vol.04`)를 적습니다.
-2. 저장하면 `playsteam.co.kr/playsteam/2026-vol-04/` 같은 **호 페이지**가 저절로 생깁니다.
+2. 저장하면 `playsteam.org/playsteam/2026-vol-04/` 같은 **호 페이지**가 저절로 생깁니다.
 3. 이 주소를 뉴스레터 메일에 넣어 보내면 됩니다.
 
 ### 첫 화면 정보 칸
@@ -140,10 +140,10 @@ PLAYSTEAM 기사 목록의 **묻는 힘, 판단하는 힘, 해내는 힘** 기�
 
 ### 검색에 나오게 하기 (한 번만)
 
-1. **네이버 서치어드바이저**(searchadvisor.naver.com)에 로그인 → 사이트 등록 → `https://playsteam.co.kr`
+1. **네이버 서치어드바이저**(searchadvisor.naver.com)에 로그인 → 사이트 등록 → `https://playsteam.org`
 2. 소유 확인 방법에서 **HTML 태그**를 고르면 `content="..."` 안에 긴 글자가 있습니다. 그 글자만 복사해 관리자 화면 → 사이트 관리 → **네이버 서치어드바이저 확인 코드**에 붙여 넣고 저장합니다.
 3. 몇 분 뒤 네이버에서 **소유 확인**을 누릅니다.
-4. 확인되면 **요청 → 사이트맵 제출**에 `https://playsteam.co.kr/sitemap.xml`을 넣습니다.
+4. 확인되면 **요청 → 사이트맵 제출**에 `https://playsteam.org/sitemap.xml`을 넣습니다.
 5. 구글 서치 콘솔도 같은 방식입니다.
 
 ---

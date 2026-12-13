@@ -1,18 +1,22 @@
+---
+permalink: /admin/index.html
+eleventyExcludeFromCollections: true
+---
 <!doctype html>
 <html lang="ko">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>글쓰기 · 플레이스팀</title>
-<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Lexend:wght@400;700;800&family=IBM+Plex+Sans+KR:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="../assets/css/site.css"><link rel="stylesheet" href="./admin.css"><script type="module" src="./admin.js"></script>
+<link rel="stylesheet" href="/assets/css/site.css"><link rel="stylesheet" href="/admin/admin.css"><script type="module" src="/admin/admin.js"></script>
 </head>
 <body class="admin-body">
 <span class="side" aria-hidden="true">PLAYSTEAM<i>●</i>EDITOR</span>
-<header class="editor-top"><a class="logo" href="../"><b>플레이스팀<i></i></b></a><span class="desk-label">콘텐츠 작업실</span><a href="../" target="_blank" rel="noopener">홈페이지 보기 ↗</a><button id="logout" hidden>로그아웃</button></header>
+<header class="editor-top"><a class="logo" href="/"><b>플레이스팀<i></i></b></a><span class="desk-label">콘텐츠 작업실</span><a href="/" target="_blank" rel="noopener">홈페이지 보기 ↗</a><button id="logout" hidden>로그아웃</button></header>
 <main>
 <section id="login-view" class="login-view">
 <div class="login-intro"><p class="eyebrow">PLAYSTEAM EDITOR</p><h1>오늘의 배움을<br>한 편의 이야기로.</h1><p>수업의 순간을 글과 사진으로 기록해 주세요.<br>홈페이지의 익숙한 모습으로 담아 드립니다.</p><span class="editor-dot" aria-hidden="true"></span></div>
-<form id="login-form" class="login-card"><p class="eyebrow">TEACHER LOGIN</p><h2>선생님 로그인</h2><p>기존 LMS 계정을 사용해 주세요.</p><label>이메일<input name="email" type="email" autocomplete="username" required></label><label>비밀번호<input name="password" type="password" autocomplete="current-password" required></label><button class="primary" id="login-button">로그인 →</button><p id="login-status" role="status" aria-live="polite"></p></form>
+<form method="post" id="login-form" class="login-card"><p class="eyebrow">TEACHER LOGIN</p><h2>선생님 로그인</h2><p>기존 LMS 계정을 사용해 주세요.</p><label>이메일<input name="email" type="email" autocomplete="username" required></label><label>비밀번호<input name="password" type="password" autocomplete="current-password" required></label><button class="primary" id="login-button" disabled>로그인 준비 중…</button><p id="login-status" role="status" aria-live="polite"></p></form>
 </section>
 <section id="list-view" class="list-view" hidden>
 <div class="page-heading"><div><p class="eyebrow">OUR STORIES</p><h1>우리가 쓴 이야기<span class="count" id="article-count"></span></h1><p id="greeting">수업과 활동의 기록을 이어가세요.</p></div><button class="primary" id="new-article">+ 새 글 쓰기</button></div>

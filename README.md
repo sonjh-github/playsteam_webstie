@@ -55,7 +55,7 @@ DB 정의는 `database/homepage-editor.sql`, `database/homepage-live-read.sql`�
 
 코드를 `main`에 올리면 Supabase 데이터를 읽어 테스트·빌드·링크 검증을 실행하고 Pages 아티팩트를 만듭니다. DB만 수정한 경우 Actions의 **홈페이지 빌드 및 배포 → Run workflow**를 실행합니다.
 
-실제 GitHub Pages 공개는 저장소 Settings → Pages에서 Source를 GitHub Actions로 설정한 뒤, Run workflow의 `deploy`를 켜서 실행합니다. 일반 코드 push는 검증과 아티팩트 생성만 수행합니다. 기존 `playsteam.co.kr` 도메인 설정은 가져오지 않았습니다.
+실제 GitHub Pages 공개는 저장소 Settings → Pages에서 Source를 GitHub Actions로 설정한 뒤, Run workflow의 `deploy`를 켜서 실행합니다. 이 워크플로의 일반 push 작업은 검증과 아티팩트 생성만 수행합니다. 운영 홈페이지 `https://playsteam.org`는 별도로 연결된 Vercel의 main 자동 배포를 사용합니다.
 
 프로젝트 Pages 기본 경로는 `/playsteam_webstie/`입니다. 루트 도메인 배포 시 `SITE_PATH_PREFIX=/`로, canonical 주소는 `SITE_URL`로 지정합니다. 워크플로 설정도 같은 값으로 맞춥니다.
 

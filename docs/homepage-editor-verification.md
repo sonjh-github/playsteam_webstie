@@ -11,3 +11,12 @@
 - 서버 전용 수정 이력 테이블은 의도적으로 브라우저 역할의 정책과 권한이 없습니다. Supabase Advisor의 RLS/no-policy 정보 항목은 이 설계에 해당합니다.
 
 ![기존 글 편집 및 미리보기](screenshots/homepage-editor-desktop.png)
+
+## 관리자 주소 수정 (2026-12-13)
+
+- `playsteam.org/admin`은 `www.playsteam.org/admin`으로 이동합니다. 일반 브라우저에서는 관리자 HTML이 정상 응답했습니다.
+- Python 기본 User-Agent로 apex의 `/admin/`을 읽으면 Cloudflare HTTP 403 / error 1010이 발생했습니다. 이는 자동 요청의 브라우저 서명 검사이며 애플리케이션의 선생님 권한 403과 다릅니다. Cloudflare 보안 설정은 변경하지 않았습니다.
+- 실제 로그인 장애는 `/admin`에서 `./admin.js`와 `./admin.css`가 루트 `/admin.js`, `/admin.css`로 해석되어 홈페이지 HTML을 반환받는 문제였습니다.
+- 관리자 HTML을 Eleventy 템플릿으로 전환하고 절대 경로를 빌드의 경로 접두사에 맞춰 출력합니다. 이미지와 미리보기 기준 URL은 현재 페이지 대신 JS 모듈 위치에서 계산합니다.
+- JS가 준비되기 전에는 로그인 버튼이 비활성화되며, HTML 폼의 기본 방식도 POST로 지정해 JS 로딩 실패 시 비밀번호가 URL에 실리지 않게 했습니다.
+- Supabase `site.url`, canonical 기본값, 예시 환경변수와 안내 문서를 org로 통일했습니다. 백엔드에서는 옛 도메인의 CORS 허용 항목을 제거했습니다.

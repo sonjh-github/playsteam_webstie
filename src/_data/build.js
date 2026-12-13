@@ -2,6 +2,6 @@
 export default {
   year: new Date().getFullYear(),
   v: Date.now().toString(36),
-  url: (process.env.SITE_URL || '').replace(/\/$/, ''),
+  url: (process.env.SITE_URL || 'https://playsteam.org').replace(/\/$/, ''),
   pathPrefix: (process.env.SITE_PATH_PREFIX || '/').replace(/\/$/, ''),
 };

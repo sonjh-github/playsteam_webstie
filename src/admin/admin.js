@@ -1,6 +1,7 @@
 import { fields, escapeHTML as e, articlePreview } from './content.js';
 const API = 'https://api.playsteam.org';
-const rootURL = new URL('../',location.href);
+// Resolve from the module URL so /admin and /admin/ both work, including Pages prefixes.
+const rootURL = new URL('../',import.meta.url);
 const $ = id => document.getElementById(id);
 const tokenKey = 'homepage_teacher_token';
 let token = sessionStorage.getItem(tokenKey), articles = [], current = null, photos = [], uploads = new Map(), savedImages = new Map();
@@ -108,3 +109,6 @@ $('logout').addEventListener('click',()=>{if(!mayLeave())return;dirty=false;toke
 window.addEventListener('beforeunload',event=>{if(dirty || busy){event.preventDefault();event.returnValue='';}});
 for(const id of ['desktop','mobile'])$(id).addEventListener('click',()=>{$('preview').classList.toggle('mobile',id==='mobile');$('desktop').setAttribute('aria-pressed',String(id==='desktop'));$('mobile').setAttribute('aria-pressed',String(id==='mobile'));});
 if(token){message('login-status','글 목록을 불러오고 있습니다.');loadArticles().then(()=>show('list')).catch(error=>{token=null;sessionStorage.removeItem(tokenKey);show('login');message('login-status',error.message,true);});}
+
+$('login-button').disabled=false;
+$('login-button').textContent='로그인 →';
