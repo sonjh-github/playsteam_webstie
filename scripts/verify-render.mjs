@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import { renderPage } from '../server/render.js';
+import services from '../src/_data/services.js';
 import { articlePreview } from '../src/admin/content.js';
 const snapshot=()=>({settings:Object.fromEntries(['site','home','programs','audiences','trends','boxes'].map(k=>[k,JSON.parse(readFileSync(`src/_data/${k}.json`,'utf8'))])),articles:readdirSync('src/playsteam/articles').filter(f=>f.endsWith('.md')).map(f=>({slug:f.slice(0,-3),frontmatter:JSON.parse(readFileSync('src/playsteam/articles/'+f,'utf8').split('---')[1])}))});
 const prefix=(process.env.SITE_PATH_PREFIX || '/').replace(/\/$/,'');
@@ -9,7 +10,7 @@ const main=html=>(prefix ? html.replaceAll(prefix,'') : html).match(/<main id="m
 test('live rendering preserves the existing static page body for all generated routes',()=>{
  const data=snapshot();const manifest=JSON.parse(readFileSync('.cache/homepage-manifest.json','utf8'));
  const issues=[...new Set(data.articles.map(a=>a.frontmatter.issue).filter(Boolean))].map(x=>'/playsteam/'+x.toLowerCase().replace(/\s+/g,'-').replace(/[^a-z0-9가-힣.-]/g,'').replace(/\./g,'-')+'/');
- for(const path of ['/', '/about/','/programs/','/archive/','/playsteam/',...manifest.article_routes,...issues]){
+ for(const path of ['/', '/about/','/programs/','/archive/','/playsteam/',...manifest.article_routes,...issues,...services.map(s=>`/programs/${s.slug}/`)]){
   const live=renderPage(path,data),built=readFileSync('_site'+path+'index.html','utf8');assert.equal(main(live),main(built),path);
  }
 });

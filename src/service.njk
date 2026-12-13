@@ -1,0 +1,23 @@
+---
+layout: base.njk
+pagination:
+  data: services
+  size: 1
+  alias: service
+permalink: "/programs/{{ service.slug }}/"
+eleventyComputed:
+  title: "{{ service.title }}"
+  description: "{{ service.description }}"
+---
+<section class="page"><div class="wrap service-detail">
+  <p><a href="/programs/">교육 프로그램</a> / {{ service.title }}</p>
+  <header class="page-h"><h1>{{ service.title }}</h1><p>{{ service.intro }}</p></header>
+  <section><h2>교육 대상과 운영 방식</h2><p>{{ service.audience }}</p><p>{{ service.format }}</p></section>
+  {% for section in service.sections %}<section><h2>{{ section.title }}</h2><p>{{ section.text }}</p></section>{% endfor %}
+  {% set examples = collections.articles | serviceCases(service) %}
+  {% if examples.length %}<section><h2>실제 교육·활동 사례</h2><ul class="case-list">
+    {% for a in examples %}<li><time datetime="{{ a.date | isoDate }}">{{ a.date | dotDate }}</time><h3><a href="{{ a.url }}">{{ a.data.title }}</a></h3><p>{{ a.data.summary }}</p><p>{{ a.data.block.body | bodyLead }}</p></li>{% endfor %}
+  </ul></section>{% endif %}
+  <section><h2>자주 묻는 질문</h2>{% for faq in service.faqs %}<div class="faq"><h3>{{ faq.q }}</h3><p>{{ faq.a }}</p></div>{% endfor %}</section>
+  {% include "contact.njk" %}
+</div></section>

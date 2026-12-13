@@ -10,15 +10,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{{ pageTitle }}</title>
 <meta name="description" content="{{ pageDesc }}">
-<meta name="keywords" content="{{ site.keywords }}">
+{% if noindex %}<meta name="robots" content="noindex,follow">{% endif %}
 <link rel="canonical" href="{{ canonicalBase }}{{ page.url }}">
 <meta property="og:type" content="{{ 'article' if issue else 'website' }}">
 <meta property="og:site_name" content="{{ site.name }}">
-<meta property="og:title" content="{{ title or site.name }}">
+<meta property="og:title" content="{{ pageTitle }}">
 <meta property="og:description" content="{{ pageDesc }}">
 <meta property="og:url" content="{{ canonicalBase }}{{ page.url }}">
 <meta property="og:image" content="{{ canonicalBase }}{{ pageImage }}">
 <meta name="twitter:card" content="summary_large_image">
+{% if not noindex %}<script type="application/ld+json">{{ site | structuredData(build, page, title or site.name, pageDesc, pageImage, isArticle) | jsonLd | safe }}</script>{% endif %}
 {%- if site.naver_verification %}<meta name="naver-site-verification" content="{{ site.naver_verification }}">{% endif %}
 {%- if site.google_verification %}<meta name="google-site-verification" content="{{ site.google_verification }}">{% endif %}
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
@@ -36,7 +37,7 @@
   <a class="logo" href="/"><b>플레이스팀<i></i></b></a>
   <nav aria-label="주요 메뉴">
     <a href="/about/" {% if page.url and page.url.startsWith('/about') %}aria-current="page"{% endif %}>회사 소개</a>
-    <a href="/programs/" {% if page.url == '/programs/' %}aria-current="page"{% endif %}>맡길 수 있는 교육</a>
+    <a href="/programs/" {% if page.url and page.url.startsWith('/programs/') %}aria-current="page"{% endif %}>맡길 수 있는 교육</a>
     <a href="/playsteam/" {% if page.url and page.url.startsWith('/playsteam') %}aria-current="page"{% endif %}>지난 호</a>
     <a href="/archive/" {% if page.url == '/archive/' %}aria-current="page"{% endif %}>활동 기록</a>
     {% if site.academy_url %}<a href="{{ site.academy_url }}" target="_blank" rel="noopener">학원 ↗</a>{% endif %}
@@ -51,7 +52,9 @@
 </main>
 
 <footer class="foot"><div class="wrap">
-  <span>{{ site.name }} · 대전 본사 · 울산 교육센터{% if site.business.ceo %} · 대표 {{ site.business.ceo }}{% endif %}{% if site.business.reg_no %} · 사업자등록번호 {{ site.business.reg_no }}{% endif %}</span>
+  <span>{{ site.name }} · AI·로봇 교육 · 교사 연수{% if site.business.ceo %} · 대표 {{ site.business.ceo }}{% endif %}{% if site.business.reg_no %} · 사업자등록번호 {{ site.business.reg_no }}{% endif %}</span>
+  {% if site.contact.email %}<a href="mailto:{{ site.contact.email }}">{{ site.contact.email }}</a>{% endif %}
+  {% if site.contact.phone %}<a href="{{ site.contact.phone | phoneLink }}">{{ site.contact.phone }}</a>{% endif %}
   <span class="mono">© {{ build.year }} PLAYSTEAM</span>
 </div></footer>
 <script src="/assets/js/main.js?v={{ build.v }}"></script>

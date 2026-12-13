@@ -1,5 +1,6 @@
 ---
 layout: base.njk
+isArticle: true
 ---
 {%- set b = block or {} -%}
 {%- set t = b.type or "short" -%}
@@ -32,6 +33,12 @@ layout: base.njk
 
       <div class="body">{{ b.body | paragraphs | safe }}</div>
 
+      <aside class="case-context">
+        <p>기록: {{ site.name }} · <time datetime="{{ page.date | isoDate }}">{{ page.date | dotDate }}</time></p>
+        {% set related = services | relatedServices(page.url) %}
+        {% if related.length %}<h2>관련 교육 안내</h2>{% for s in related %}<p><a href="/programs/{{ s.slug }}/">{{ s.title }} — 대상·운영 방식·문의</a></p>{% endfor %}
+        {% else %}<p><a href="/programs/">교육 프로그램과 의뢰 방법 보기 →</a></p>{% endif %}
+      </aside>
       <div class="share">
         <button type="button" id="copyLink">기사 링크 복사</button>
         {% if pdf %}<a href="{{ pdf }}" target="_blank" rel="noopener">소식지 PDF로 보기</a>{% endif %}

@@ -12,12 +12,20 @@
       "continue": true
     },
     {
+      "src": "/sitemap.xml",
+      "dest": "/api/sitemap"
+    },
+    {
       "src": "/",
       "dest": "/api/page?path=/"
     },
     {
       "src": "/(about|programs|archive|playsteam)/?",
       "dest": "/api/page?path=/$1/"
+    },
+    {
+      "src": "/programs/([a-z-]+)/?",
+      "dest": "/api/page?path=/programs/$1/"
     },
     {
       "src": "/(about/philosophy|playsteam/[^/]+)/?",
@@ -32,15 +40,18 @@
     },
     {
       "src": "/(.*)",
-      "status": 307,
-      "headers": {
-        "Location": "/"
-      }
+      "dest": "/404.html",
+      "status": 404
     }
   ],
   "functions": {
     "api/page.js": {
       "includeFiles": "src/**/*.njk"
+    },
+    "api/sitemap.js": {
+      "includeFiles": "src/**/*.njk"
     }
-  }
+  },
+  "buildCommand": "npm run build",
+  "outputDirectory": "_site"
 }

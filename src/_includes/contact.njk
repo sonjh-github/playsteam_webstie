@@ -1,0 +1,10 @@
+<section class="contact-panel" aria-label="교육 문의">
+  <h2>교육 문의</h2>
+  <p>기관 교육·교사 연수·수강 상담을 한 곳에서 안내합니다. 대상, 인원, 희망 시기와 예산 범위를 알려 주세요.</p>
+  <dl>
+    {% if site.contact.email %}<dt>이메일</dt><dd><a href="mailto:{{ site.contact.email }}">{{ site.contact.email }}</a></dd>{% endif %}
+    {% if site.contact.phone %}<dt>전화</dt><dd><a href="{{ site.contact.phone | phoneLink }}">{{ site.contact.phone }}</a></dd>{% endif %}
+  </dl>
+  {% if site.inquiry_form_url %}<a class="btn dark" href="{{ site.inquiry_form_url }}" target="_blank" rel="noopener">문의서 작성하기</a>{% endif %}
+  {% if site.brochure_pdf %}<a class="btn" href="{{ site.brochure_pdf }}" target="_blank" rel="noopener">회사 소개서 받기 (PDF)</a>{% endif %}
+</section>

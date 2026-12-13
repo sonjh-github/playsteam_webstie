@@ -10,13 +10,15 @@ permalink: /
     {% if about and (about.data.block | firstPhoto) %}<span class="ph"><img src="{{ about.data.block | firstPhoto }}" alt="{{ about.data.block.photos[0].alt or '' }}"></span>{% endif %}
     <span class="tx">
       <span class="badge">플레이스팀의 생각</span>
-      <h1>{{ site.slogan_line1 }}<br>{{ site.slogan_line2 }}</h1>
+      <h2>{{ site.slogan_line1 }}<br>{{ site.slogan_line2 }}</h2>
       <p>{{ site.intro }}</p>
       <span class="meta">회사 소개 →</span>
     </span>
   </a>
 </div></section>
 {%- endmacro -%}
+
+<div class="site-intro wrap"><h1>플레이스팀 AI·로봇 교육과 교사 연수</h1><p>{{ site.intro }}</p><a href="/programs/">교육 프로그램과 의뢰 방법 →</a></div>
 
 {% if pin %}
 {%- set pb = pin.data.block or {} -%}
@@ -25,7 +27,7 @@ permalink: /
     {% if pb | firstPhoto %}<span class="ph"><img src="{{ pb | firstPhoto }}" alt="{{ pb.photos[0].alt or '' }}" style="object-position:center {{ pb | firstFocus }}"></span>{% endif %}
     <span class="tx">
       <span class="badge">지금 소식</span>
-      <h1>{{ pin.data.title }}</h1>
+      <h2>{{ pin.data.title }}</h2>
       {% if pin.data.summary %}<p>{{ pin.data.summary }}</p>{% endif %}
       <span class="meta">{{ pin.data.region }}{% if pin.data.region %} · {% endif %}{{ pin.date | dotDate }}</span>
     </span>

@@ -4,6 +4,7 @@ import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { registerSiteContent } from '../lib/site-content.js';
 import build from '../src/_data/build.js';
+import services from '../src/_data/services.js';
 const src = fileURLToPath(new URL('../src/',import.meta.url));
 const env = new nunjucks.Environment(new nunjucks.FileSystemLoader([src+'/_includes',src]),{autoescape:true});
 const collectionFns = {};
@@ -15,11 +16,13 @@ function template(file, data) {
   return parsed.data.layout ? template('_includes/'+parsed.data.layout,{...context,content}) : content;
 }
 export function renderPage(pathname,snapshot) {
-  const articles=snapshot.articles.map(a=>({data:a.frontmatter,date:new Date(a.frontmatter.date),url:a.frontmatter.kind==='about'?'/about/philosophy/':`/playsteam/${a.slug}/`,fileSlug:a.slug}));
+  const articles=snapshot.articles.filter(a=>a.frontmatter.published !== false).map(a=>({data:a.frontmatter,date:new Date(a.frontmatter.date),url:a.frontmatter.kind==='about'?'/about/philosophy/':`/playsteam/${a.slug}/`,fileSlug:a.slug}));
   const collections=Object.fromEntries(Object.entries(collectionFns).map(([key,fn])=>[key,fn({getFilteredByGlob:()=>articles})]));
-  const data={...snapshot.settings,collections,build:{...build,pathPrefix:''},page:{url:pathname}};
-  const pages={'/':'index.njk','/about/':'about.njk','/programs/':'programs.njk','/archive/':'archive.njk','/playsteam/':'playsteam/index.njk'};
+  const data={...snapshot.settings,collections,services,build:{...build,pathPrefix:''},page:{url:pathname}};
+  const pages={'/':'index.njk','/about/':'about.njk','/programs/':'programs.njk','/archive/':'archive.njk','/playsteam/':'playsteam/index.njk','/404.html':'404.njk','/sitemap.xml':'sitemap.njk'};
   if(pages[pathname])return template(pages[pathname],data);
+  const service=services.find(s=>`/programs/${s.slug}/`===pathname);
+  if(service)return template('service.njk',{...data,service,title:service.title,description:service.description});
   const article=articles.find(a=>a.url===pathname);
   if(article){
     // Only trusted, repository-owned templates are compiled. Article text stays data.

@@ -68,3 +68,16 @@ DB 정의는 `database/homepage-editor.sql`, `database/homepage-live-read.sql`�
 - `docs/original-readme.md`: 이전 저장소의 안내 문서 (이전 배포/CMS 설명은 현재 방식과 다름)
 
 다운로드한 콘텐츠와 이미지는 git에서 제외하며, `.cache/homepage-manifest.json`에 마지막 동기화 결과를 기록합니다.
+
+## SEO·GEO (2026-12-13)
+
+운영 대표 주소는 `https://www.playsteam.org`입니다. `SITE_URL`에 비-www 주소를 넣어도 이 대표 호스트로 정규화합니다. GitHub Pages의 별도 origin과 path prefix는 유지합니다.
+
+- `/sitemap.xml`은 Vercel에서 공개 읽기 RPC와 같은 현재 콘텐츠로 생성합니다. 정적 배포는 동일 템플릿의 빌드 시점 스냅샷입니다. 행사 날짜를 수정일로 오인하지 않도록 `lastmod`는 실제 수정 시각을 공급하기 전까지 생략합니다.
+- 삭제·미공개·없는 글과 경로는 404입니다. 관리자와 API는 사이트맵에 포함하지 않습니다.
+- 공개 연락처는 `homepage.data_files`의 `site.contact.email`, `site.contact.phone`으로 통합합니다. 지역별 문의 카드는 표시하지 않습니다.
+- 상세 서비스 설명은 `src/_data/services.js`, 실제 사례는 기존 Supabase 기사에서 읽습니다. 성과·가격·주소를 추정해 추가하지 않습니다.
+- 조직·기사 JSON-LD는 본문 정보만 사용하고 HTML 구분자를 이스케이프합니다. 기존 행사 날짜를 발행일로 주장하지 않습니다.
+- canonical 호스트 robots에도 기존 apex의 봇 제외 목록을 유지합니다. 검색용 봇은 기본 허용 규칙을 따르며, 관리자 인증·방화벽·DB 권한은 변경하지 않습니다.
+
+검증: `npm test`, `npm run build`, `npm run verify`. SEO 테스트는 비공개 글 제외, 실시간 사이트맵, 404/503 응답, JSON-LD 삽입 안전성을 확인합니다.

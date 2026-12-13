@@ -2,10 +2,10 @@ import { rpc } from '../server/content.js';
 import { renderPage } from '../server/render.js';
 export async function GET(request) {
   const path=new URL(request.url).searchParams.get('path') || '/';
-  if(!/^\/(?:about\/|about\/philosophy\/|programs\/|archive\/|playsteam\/(?:[\p{L}\p{N}._-]+\/)?)?$/u.test(path))return new Response('Not found',{status:404});
+  if(!/^\/(?:about\/|about\/philosophy\/|programs\/(?:[a-z-]+\/)?|archive\/|playsteam\/(?:[\p{L}\p{N}._-]+\/)?)?$/u.test(path))return new Response('Not found',{status:404});
   try {
     const html=renderPage(path,await rpc('homepage_content'));
-    if(!html)return new Response(null,{status:307,headers:{Location:'/'}});
+    if(!html)return new Response(renderPage('/404.html',{settings:{site:{name:'플레이스팀'}},articles:[]}),{status:404,headers:{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff'}});
     return new Response(html,{headers:{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff'}});
   }catch(error){
     console.error('Homepage rendering failed',error instanceof Error ? error.message : 'Unknown error');
